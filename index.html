@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1984 Part II: Chapters III-IV - Reading Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #b8a5d6 0%, #9b89c7 100%);
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 3px solid #7ba3d1;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            font-style: italic;
+            color: white;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            border: 2px solid #d4c5e8;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            border-color: #9b89c7;
+            box-shadow: 0 5px 15px rgba(155, 137, 199, 0.3);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #e8e0f5 0%, #d4c5e8 100%);
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(135deg, #d4c5e8 0%, #c5b3df 100%);
+        }
+
+        .section-header h2 {
+            font-size: 1.5em;
+            color: #6b5b8e;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #7ba3d1;
+            transition: transform 0.3s ease;
+        }
+
+        .section.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: #fafafa;
+        }
+
+        .section.active .section-content {
+            max-height: 3000px;
+        }
+
+        .question-item {
+            padding: 20px;
+            border-bottom: 1px solid #e8e0f5;
+            background: white;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question {
+            font-weight: bold;
+            color: #6b5b8e;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            color: #7ba3d1;
+            padding: 0 5px;
+            font-size: 0.85em;
+            font-weight: normal;
+            font-style: italic;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .quote {
+            background: #f8f5fc;
+            border-left: 3px solid #b8a5d6;
+            padding: 15px;
+            margin: 10px 0;
+            font-style: italic;
+            color: #555;
+            border-radius: 5px;
+        }
+
+        .answer {
+            color: #555;
+            padding-left: 20px;
+            font-style: italic;
+            display: none;
+            margin-top: 10px;
+            line-height: 1.8;
+            border-left: 3px solid #7ba3d1;
+            padding-left: 15px;
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .answer.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal-btn {
+            background: #7ba3d1;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .reveal-btn:hover {
+            background: #5a8bc4;
+            transform: scale(1.05);
+        }
+
+        .literary-concept {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f0 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border: 2px solid #7ba3d1;
+        }
+
+        .literary-concept h2 {
+            color: #4a7ba7;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .literary-concept h3 {
+            color: #6b5b8e;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .literary-concept p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .example-box {
+            background: white;
+            padding: 20px;
+            border-left: 4px solid #b8a5d6;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(155, 137, 199, 0.15);
+        }
+
+        .example-box strong {
+            color: #6b5b8e;
+        }
+
+        footer {
+            background: #f8f5fc;
+            padding: 25px;
+            text-align: center;
+            color: #6b5b8e;
+            font-style: italic;
+            border-top: 2px solid #d4c5e8;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .section-header h2 {
+                font-size: 1.2em;
+            }
+
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>1984</h1>
+            <div class="subtitle">Part II: Chapters III-IV Reading Questions</div>
+        </header>
+
+        <div class="content">
+            <!-- Critical Thinking -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>🧠 Critical Thinking</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-item">
+                        <div class="question">
+                            Explain the below sentence
+                            <span class="chapter-badge">Chapter III</span>
+                        </div>
+                        <div class="quote">"She hated the Party, and said so in the crudest words, but she made no general criticism of it."</div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            Julia only objects to the Party's interference with her own personal satisfaction. She hates that she cannot have sex when she wants; however, she does not have Winston's longing for a more pleasant "physical texture" of existence, because she cannot remember life without the Party. Julia's hatred is purely personal and immediate, not philosophical or revolutionary. She rebels against the Party's control over her body and pleasure, but she doesn't question the larger ideological system or imagine a different kind of society.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            According to Julia, why does the Party frown on sex for pleasure?
+                            <span class="chapter-badge">Chapter III</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            She says that "when you make love you're using up energy; and afterwards you feel happy... [t]hey can't bear you to feel like that. They want you to be bursting with energy all the time. All this marching up and down and cheering and waving flags is simply sex gone sour." Julia accurately recognizes that sex is an escape for pent-up energies that the Party would prefer to use elsewhere—specifically, for devotion to Big Brother and Party activities. This reveals the Party's strategy of sexual repression as political control. By preventing personal pleasure, they channel all passion and energy toward the state.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            What is it that makes Winston at last feel tenderness toward Julia?
+                            <span class="chapter-badge">Chapter IV</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            Ironically, it is her unavailability for sex. The frustration that he feels reminds him of what a married man must feel occasionally, and so he wishes that they had the other domestic quirks that a married couple has. This moment reveals Winston's desire for normalcy and genuine human connection beyond the physical. The mundane aspects of a relationship—the daily routines, the ordinary life together—represent a form of rebellion against the Party's sterile existence.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            How have Winston and Julia reversed traditional gender roles in this room?
+                            <span class="chapter-badge">Chapter IV</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            There are several examples. One is the fact that Winston is the one who has the dread of rats, and Julia has the common-sense plan to get the rats out of the room. In traditional gender stereotypes, women are often portrayed as having irrational fears of small creatures while men are practical problem-solvers. Here, Orwell inverts this expectation, suggesting that gender roles are social constructs rather than natural truths. This reversal also emphasizes how the Party's world has disrupted natural human relationships and traditional social structures.
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question">
+                            How does Winston misunderstand the song of the prole woman below the window?
+                            <span class="chapter-badge">Chapter IV</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            He thinks that "[p]erhaps it [is] only when people [are] somewhere near the starvation level that they [have] anything to sing about". He has not yet become able to understand or accept a basic comfort level, or satisfaction with his life. The prole woman's singing represents a kind of resilient humanity that Winston, trapped in his intellectual understanding of oppression, cannot yet comprehend. Her simple joy and endurance contrast with Winston's complex despair.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Literary Analysis -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>📚 Literary Analysis</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-item">
+                        <div class="question">
+                            What elements of foreshadowing appear in this section?
+                            <span class="chapter-badge">Chapter IV</span>
+                        </div>
+                        <button class="reveal-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+                        <div class="answer">
+                            The repeated entrances of the rats foreshadow Winston's trip into Room 101; Julia's desire to clean behind the picture foreshadows the telescreen's surreptitious existence behind that picture. These seemingly innocent details plant seeds of the coming catastrophe. Orwell carefully places these ominous hints throughout the narrative. The rats, which Winston fears viscerally, will become the instrument of his ultimate betrayal. The picture, which represents beauty and the past, conceals the very surveillance system that will destroy their sanctuary. These elements create dramatic irony—readers sense the impending doom even as Winston and Julia enjoy their false security.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Literary Concept: Foil Characters -->
+            <div class="literary-concept">
+                <h2>📖 Literary Concept: Foil Characters</h2>
+                
+                <p><strong>Definition:</strong> A foil character is a character whose traits and behaviors contrast sharply with another character, typically the protagonist, in order to highlight particular qualities or themes. By placing characters with opposing characteristics side by side, authors emphasize their differences and deepen our understanding of both characters.</p>
+
+                <h3>Winston and Julia as Foils:</h3>
+                
+                <p style="color: #555;">In Chapters III and IV, Orwell develops Winston and Julia as <strong>foil characters</strong>, revealing two fundamentally different approaches to rebellion against the Party. Their contrasting philosophies, motivations, and worldviews illuminate the complexity of resistance in a totalitarian state.</p>
+
+                <div class="example-box">
+                    <strong>1. Nature of Their Rebellion</strong>
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Winston:</strong> His rebellion is <em>intellectual and philosophical</em>. He longs for a world where truth exists independently of the Party, where history is real, and where two plus two genuinely equals four. Winston rebels because he remembers (or believes he remembers) a different world and yearns for "a more pleasant physical texture of existence." His resistance is rooted in memory, consciousness, and a desire to understand broader political truths.
+                    </p>
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Julia:</strong> Her rebellion is <em>physical and personal</em>. She doesn't question the Party's ideology or seek to overthrow the system—she simply wants to enjoy forbidden pleasures like sex, real coffee, and chocolate. As Winston observes, she "hated the Party, and said so in the crudest words, but she made no general criticism of it." Julia cannot remember life before the Party, so she doesn't long for a different society; she just wants to break the Party's rules for her own satisfaction.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <strong>2. Understanding of the Party's Control</strong>
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Winston:</strong> He grasps the Party's control on a <em>theoretical and systemic level</em>. He understands how the Party manipulates history, language, and thought itself. His rebellion is against totalitarianism as a concept, against the very structure of power in Oceania.
+                    </p>
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Julia:</strong> Despite her lack of broader political analysis, Julia demonstrates <em>practical, intuitive understanding</em> of specific Party mechanisms. She brilliantly explains why the Party forbids sexual pleasure: "when you make love you're using up energy; and afterwards you feel happy... [t]hey can't bear you to feel like that... All this marching up and down and cheering and waving flags is simply sex gone sour." She sees through this particular control tactic with perfect clarity, even though she doesn't extend this analysis to other aspects of Party rule.
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <strong>3. Attitude Toward the Proles</strong>
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Winston:</strong> He romanticizes the proles and sees them as potential revolutionaries: "If there is hope, it lies in the proles." He intellectually believes they hold the key to overthrowing the Party, even though he struggles to understand their simple pleasures. When he hears the prole woman singing, he cannot comprehend why she sings—he searches for a utilitarian explanation rather than accepting that beauty and joy can exist without purpose.
+                    </p>
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Julia:</strong> She is more pragmatic and dismissive about the proles. She doesn't see them as revolutionary potential; she simply accepts them as part of the landscape of Oceania. Julia's practical approach to the rats (just fix the problem) mirrors her practical approach to life under the Party (just break the rules you don't like).
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <strong>4. Memory and the Past</strong>
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Winston:</strong> He is <em>haunted by memory</em> and obsessed with the past. The room above Mr. Charrington's shop appeals to him because of the old furniture, the picture, the sense of connection to a world before the Party. He seeks to preserve and understand history.
+                    </p>
+                    <p style="margin-top: 10px; color: #555;">
+                        <strong>Julia:</strong> Born into the Party's world, she has <em>no meaningful memories of the past</em> and therefore no nostalgia for it. The room appeals to her purely as a practical space where they can meet without surveillance (or so they believe). She wants to clean behind the picture not for historical preservation but to get rid of the rats.
+                    </p>
+                </div>
+
+                <div class="example-box" style="margin-top: 20px; border-left-color: #7ba3d1;">
+                    <strong>Critical Thinking Exercise:</strong>
+                    <p style="margin-top: 10px; color: #555;">
+                        Consider which form of rebellion is more dangerous to the Party: Winston's philosophical resistance or Julia's practical rule-breaking? Winston seeks to preserve truth and memory, while Julia simply wants personal pleasure. Which approach is more likely to survive? Which is more likely to inspire others? Does the contrast between them suggest that effective resistance requires both intellectual understanding and practical action?
+                    </p>
+                </div>
+
+                <div class="example-box" style="margin-top: 15px; border-left-color: #5a8bc4;">
+                    <strong>Gender and Generation:</strong>
+                    <p style="margin-top: 10px; color: #555;">
+                        The foil relationship between Winston and Julia operates on multiple levels—not just personality but also <em>generation</em> and arguably <em>gender</em>. Julia, younger and raised entirely under Party rule, represents a generation that has been more thoroughly conditioned. The reversal of traditional gender roles (Winston's fear of rats, Julia's practicality) further emphasizes that in Oceania, the Party has disrupted all natural human patterns, creating new forms of difference and similarity that don't follow conventional expectations.
+                    </p>
+                </div>
+
+                <div class="example-box" style="margin-top: 15px; border-left-color: #b8a5d6;">
+                    <strong>Complementary Weaknesses:</strong>
+                    <p style="margin-top: 10px; color: #555;">
+                        As foils, Winston and Julia don't just contrast—they also <em>complement</em> each other's weaknesses. Winston provides philosophical depth Julia lacks; Julia provides practical survival skills Winston needs. Together, they form a more complete picture of human resistance. Yet this complementary nature is also their downfall: each possesses exactly the vulnerabilities the Party can exploit. Winston's intellectual rebellion makes him visible to the Thought Police, while Julia's confidence that she can outwit the system blinds them both to the true extent of surveillance.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Interactive Study Guide for George Orwell's <em>1984</em></p>
+            <p style="margin-top: 10px;">Click section headers to expand/collapse • Click "Reveal Answer" to see responses</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('active');
+        }
+
+        function toggleAnswer(button) {
+            const answer = button.nextElementSibling;
+            answer.classList.toggle('show');
+            
+            if (answer.classList.contains('show')) {
+                button.textContent = 'Hide Answer';
+                button.style.background = '#5a8bc4';
+            } else {
+                button.textContent = 'Reveal Answer';
+                button.style.background = '#7ba3d1';
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('1984 Part II: Chapters III-IV Reading Questions loaded successfully');
+        });
+    </script>
+</body>
+</html>
